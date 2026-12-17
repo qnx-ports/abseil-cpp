@@ -258,8 +258,10 @@ Cflags: -I\${includedir}${PC_CFLAGS}\n")
         set_target_properties(${_NAME} PROPERTIES
           INSTALL_RPATH "@loader_path")
       elseif(UNIX)
-        set_target_properties(${_NAME} PROPERTIES
-          INSTALL_RPATH "$ORIGIN")
+          if(NOT DEFINED CMAKE_INSTALL_RPATH)
+              set_target_properties(${_NAME} PROPERTIES
+                  INSTALL_RPATH "$ORIGIN")
+          endif()
       endif()
       target_link_libraries(${_NAME}
       PUBLIC ${ABSL_CC_LIB_DEPS}
